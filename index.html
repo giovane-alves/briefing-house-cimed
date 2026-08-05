@@ -22,7 +22,7 @@
 
   .block { margin-bottom: 44px; }
   .block-label { font-family: 'Gilroy', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #FFD000; background: #111; display: inline-block; padding: 4px 12px; border-radius: 3px; margin-bottom: 16px; }
-  .block-label.endo { color: #111; background: #FFD000; }
+  .block-label.special { color: #111; background: #FFD000; }
   .block-question { font-family: 'Gilroy', sans-serif; font-weight: 700; font-size: 17px; color: #111; margin-bottom: 12px; line-height: 1.3; }
   .block-hint { font-family: 'Gilroy', sans-serif; font-weight: 400; font-size: 13px; color: #888; margin-bottom: 14px; margin-top: -6px; }
 
@@ -31,7 +31,6 @@
   .chip:hover { border-color: #FFD000; color: #111; }
   .chip.selected { background: #FFD000; border-color: #FFD000; color: #111; font-weight: 700; }
 
-  /* área de criação — botões maiores, cartão */
   .area-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .area-card { border: 2px solid #E0E0E0; border-radius: 14px; padding: 20px; cursor: pointer; transition: all 0.15s ease; background: #fff; text-align: center; }
   .area-card:hover { border-color: #FFD000; }
@@ -72,8 +71,8 @@
   .disclaimer { text-align: center; font-family: 'Gilroy', sans-serif; font-weight: 400; font-size: 13px; color: #888; margin-bottom: 16px; }
   .disclaimer strong { font-weight: 700; color: #111; }
 
-  #block-endo { display: none; background: #FFFBEA; border: 2px solid #FFD000; border-radius: 16px; padding: 24px; margin-bottom: 44px; }
-  #block-endo .block-question { font-size: 15px; }
+  .subsection { display: none; background: #FFFBEA; border: 2px solid #FFD000; border-radius: 16px; padding: 24px; margin-bottom: 44px; }
+  .subsection .block-question { font-size: 15px; }
 </style>
 </head>
 <body>
@@ -99,9 +98,9 @@
     </div>
   </div>
 
-  <!-- BLOCO ENDOMARKETING (condicional, aditivo) -->
-  <div id="block-endo">
-    <span class="block-label endo">Específico — Endomarketing</span>
+  <!-- SUBSEÇÃO ENDOMARKETING (condicional, aditiva) -->
+  <div id="block-endo" class="subsection">
+    <span class="block-label special">Específico — Endomarketing</span>
     <p class="block-hint" style="margin-top:0;">Estas perguntas apareceram porque você marcou <strong>Endomarketing</strong> como área. Preencha além dos blocos abaixo.</p>
 
     <div style="margin-top:20px;">
@@ -116,7 +115,6 @@
         <div class="chip" data-group="endoCanal">LinkedIn (carrossel, vídeo etc)</div>
         <div class="chip" data-group="endoCanal">Instagram (feed/stories)</div>
         <div class="chip" data-group="endoCanal">Materiais impressos em geral</div>
-        <div class="chip" data-group="endoCanal">Redação / Revisão de texto</div>
         <div class="chip" data-group="endoCanal">Outro</div>
       </div>
     </div>
@@ -214,6 +212,7 @@
     <span class="block-label">03 — Tipo de Peça</span>
     <div class="block-question">O que você precisa? <span style="font-weight:400;font-size:14px;color:#888;">(pode marcar mais de um)</span></div>
     <div class="chips" id="chips-tipo">
+      <div class="chip" data-group="tipo">Redação / Revisão</div>
       <div class="chip" data-group="tipo">Embalagem</div>
       <div class="chip" data-group="tipo">Post para redes sociais</div>
       <div class="chip" data-group="tipo">Motion / Animação / Vídeo com IA</div>
@@ -225,7 +224,7 @@
       <div class="chip" data-group="tipo">Banner — Evento / Trade</div>
     </div>
 
-    <div style="margin-top:28px;">
+    <div style="margin-top:28px;" id="formato-section">
       <div class="block-question">Formato / Dimensões <span style="font-weight:400;font-size:14px;color:#888;">(pode marcar mais de um)</span></div>
       <div class="chips" id="chips-formato">
         <div class="chip" data-group="formato">Feed retrato (1080×1350)</div>
@@ -236,6 +235,42 @@
       </div>
       <div style="margin-top:12px;">
         <input type="text" id="input-dimensoes" placeholder="Informe as dimensões específicas se escolheu Impressão ou Outro">
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBSEÇÃO REDAÇÃO / REVISÃO (condicional, aditiva) -->
+  <div id="block-redacao" class="subsection">
+    <span class="block-label special">Específico — Redação / Revisão</span>
+    <p class="block-hint" style="margin-top:0;">Estas perguntas apareceram porque você marcou <strong>Redação / Revisão</strong> em tipo de peça.</p>
+
+    <div style="margin-top:20px;">
+      <div class="block-question">Tipo de conteúdo <span style="font-weight:400;font-size:13px;color:#888;">(pode marcar mais de um)</span></div>
+      <div class="chips" id="chips-redacaoTipo">
+        <div class="chip" data-group="redacaoTipo">Legenda / Copy curto</div>
+        <div class="chip" data-group="redacaoTipo">Roteiro (vídeo, motion)</div>
+        <div class="chip" data-group="redacaoTipo">E-mail</div>
+        <div class="chip" data-group="redacaoTipo">Release / Comunicado</div>
+        <div class="chip" data-group="redacaoTipo">Revisão de texto já existente</div>
+        <div class="chip" data-group="redacaoTipo">Texto para peça impressa</div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <div class="block-question">Tom de voz</div>
+      <div class="chips" id="chips-tomVoz">
+        <div class="chip" data-group="tomVoz">Institucional / formal</div>
+        <div class="chip" data-group="tomVoz">Descontraído / leve</div>
+        <div class="chip" data-group="tomVoz">Técnico / informativo</div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <div class="block-question">Tamanho aproximado do texto</div>
+      <div class="chips" id="chips-tamanhoTexto">
+        <div class="chip" data-group="tamanhoTexto">Curto (título, legenda)</div>
+        <div class="chip" data-group="tamanhoTexto">Médio (parágrafo, e-mail)</div>
+        <div class="chip" data-group="tamanhoTexto">Longo (release, roteiro completo)</div>
       </div>
     </div>
   </div>
@@ -318,10 +353,24 @@
   });
 
   // Grupos de chips multi-select
-  const TOGGLE_GROUPS = ['marca','tipo','objetivo','formato','endoCanal','endoObjetivo','endoPublico'];
+  const TOGGLE_GROUPS = ['marca','tipo','objetivo','formato','endoCanal','endoObjetivo','endoPublico','redacaoTipo'];
   TOGGLE_GROUPS.forEach(group => {
     document.querySelectorAll('.chip[data-group="' + group + '"]').forEach(chip => {
-      chip.addEventListener('click', () => chip.classList.toggle('selected'));
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('selected');
+        if (group === 'tipo') atualizarBlocoRedacao();
+      });
+    });
+  });
+
+  // Grupos de chips seleção única (funcionam como radio button)
+  const SINGLE_GROUPS = ['tomVoz','tamanhoTexto'];
+  SINGLE_GROUPS.forEach(group => {
+    document.querySelectorAll('.chip[data-group="' + group + '"]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.chip[data-group="' + group + '"]').forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+      });
     });
   });
 
@@ -335,6 +384,13 @@
   function atualizarBlocoEndo() {
     const area = getArea();
     document.getElementById('block-endo').style.display = (area === 'Endomarketing') ? 'block' : 'none';
+  }
+
+  function atualizarBlocoRedacao() {
+    const tipos = getSelected('tipo').split(',').map(s => s.trim());
+    const temRedacao = tipos.includes('Redação / Revisão');
+    document.getElementById('block-redacao').style.display = temRedacao ? 'block' : 'none';
+    document.getElementById('formato-section').style.display = temRedacao ? 'none' : 'block';
   }
 
   function getArea() {
@@ -381,6 +437,12 @@
     const endoCanal    = getSelected('endoCanal');
     const endoObjetivo = getSelected('endoObjetivo');
     const endoPublico  = getSelected('endoPublico');
+
+    const tipos = tipo.split(',').map(s => s.trim());
+    const temRedacao   = tipos.includes('Redação / Revisão');
+    const redacaoTipo  = getSelected('redacaoTipo');
+    const tomVoz       = getSelected('tomVoz');
+    const tamanhoTexto = getSelected('tamanhoTexto');
 
     const dataFormatada = formatarData(data);
 
@@ -459,7 +521,16 @@
 
     secao('03 — Tipo de Peça');
     campo('Solicitado', tipo);
-    campo('Formato / Dimensões', (formato || '—') + (dimensoes ? ' — ' + dimensoes : ''));
+    if (!temRedacao) {
+      campo('Formato / Dimensões', (formato || '—') + (dimensoes ? ' — ' + dimensoes : ''));
+    }
+
+    if (temRedacao) {
+      secao('Específico — Redação / Revisão');
+      campo('Tipo de conteúdo', redacaoTipo || '—');
+      campo('Tom de voz', tomVoz || '—');
+      campo('Tamanho aproximado', tamanhoTexto || '—');
+    }
 
     secao('04 — Sobre a Peça');
     campo('Objetivo', obj_chips || '—');
